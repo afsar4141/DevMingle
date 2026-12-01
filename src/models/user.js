@@ -40,11 +40,10 @@ const userSchema = new mongoose.Schema({
     },
     gender:{
         type:String,
-        validate(value){
-            if(!["Male", "Female", "Other"].includes(value)){
-                throw new Error("Gender must be male, female or other");
-            }
-        }
+        enum: {
+            values:["Male", "Female", "Other"],
+            message: `{VALUE} is not a valid gender type`,
+        },
     },
     photoUrl:{
         type:String,
