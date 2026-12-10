@@ -5,7 +5,7 @@ const userAuth = async (req, res, next) => {
    try{
        const {token} = req.cookies;
        if(!token){
-         throw new Error("token is not valid");
+         return res.status(401).send("Please login to access this resource");
        }
        const decodedObj = await jwt.verify(token, "process.env.JWT_SECRET");
        const { _id } = decodedObj;
@@ -15,7 +15,7 @@ const userAuth = async (req, res, next) => {
        }
        req.user=user;
        next();
-   }catch{
+   }catch(err){
        res.status(400).send("ERROR : " + err.message);
    }
 }

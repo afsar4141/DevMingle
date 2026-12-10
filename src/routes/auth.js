@@ -36,7 +36,7 @@ authRouter.post("/login", async (req, res) => {
             const token = await user.getJWT();
 
             res.cookie("token", token);
-            res.send("login successful!!")
+            res.send(user);
         }else{
             throw new Error("password is not matching");
         }
