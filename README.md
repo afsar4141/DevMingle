@@ -1,5 +1,5 @@
 # DevMingle 🚀
-Live_link :- http://16.178.215.119/login
+Live_link :- http://16.178.215.119
 
 DevMingle is a developer networking platform built to help students and developers connect, share ideas, discuss projects, and learn from each other.
 
